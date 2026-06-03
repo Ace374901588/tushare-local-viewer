@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TuShare Local Viewer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>TuShare Local Viewer</h1>
+        <p>只读浏览本地 TuShare MySQL 表覆盖状态与数据预览</p>
+      </div>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </header>
+
+    <main>
+      <section id="errorBox" class="error hidden" role="alert"></section>
+
+      <section class="panel" aria-labelledby="overviewTitle">
+        <div class="sectionHead">
+          <div>
+            <h2 id="overviewTitle">覆盖概览</h2>
+            <p id="overviewMeta" class="muted">Loading...</p>
+          </div>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>接口</th>
+                <th>本地表</th>
+                <th>用途</th>
+                <th>覆盖</th>
+                <th>近况</th>
+                <th>缺口</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="overviewBody">
+              <tr><td colspan="7">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="detailPanel" class="panel hidden" aria-labelledby="detailTitle">
+        <div class="detailHead">
+          <div>
+            <button id="backBtn" class="quietBtn" type="button">Back</button>
+            <h2 id="detailTitle">接口详情</h2>
+          </div>
+          <button id="detailRefreshBtn" type="button">Refresh</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="接口详情">
+          <button id="calendarTabBtn" class="active" data-tab="calendar" type="button" role="tab" aria-controls="calendarTab" aria-selected="true">Coverage</button>
+          <button id="previewTabBtn" data-tab="preview" type="button" role="tab" aria-controls="previewTab" aria-selected="false">Preview</button>
+        </div>
+
+        <div id="calendarTab" role="tabpanel" aria-labelledby="calendarTabBtn"></div>
+        <div id="previewTab" class="hidden" role="tabpanel" aria-labelledby="previewTabBtn"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

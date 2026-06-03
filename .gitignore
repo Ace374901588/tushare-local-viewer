@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.env.example
+dist/
+build/
+*.egg-info/
+private/
+runtime/
+cache/
+caches/
+registry/private/
+registry/runtime/
+registry/cache/

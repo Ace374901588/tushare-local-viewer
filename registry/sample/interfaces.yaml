@@ -1,0 +1,55 @@
+interfaces:
+  trade_cal:
+    api_name: trade_cal
+    local_table: tushare_trade_cal
+    tushare_hierarchy: [股票数据, 基础数据, 交易日历]
+    description: 交易日历
+    purpose: [作为覆盖检查的交易日历基准]
+    local_storage:
+      database: tushare_data
+      table: tushare_trade_cal
+      primary_key: [exchange, cal_date]
+    fields:
+      default: [exchange, cal_date, is_open, pretrade_date]
+    coverage:
+      enabled: true
+      role: trade_calendar_source
+      calendar_gap_capable: false
+      calendar_gap_check: false
+
+  stock_basic:
+    api_name: stock_basic
+    local_table: tushare_stock_basic
+    tushare_hierarchy: [股票数据, 基础数据, 股票列表]
+    description: 股票基础信息
+    purpose: [提供股票主数据和生命周期参考]
+    local_storage:
+      database: tushare_data
+      table: tushare_stock_basic
+      primary_key: [ts_code]
+    fields:
+      default: [ts_code, symbol, name, area, industry, market, list_date, delist_date]
+    coverage:
+      enabled: true
+      role: security_master
+      calendar_gap_capable: false
+      calendar_gap_check: false
+
+  daily:
+    api_name: daily
+    local_table: tushare_daily
+    tushare_hierarchy: [股票数据, 行情数据, 日线行情]
+    description: 股票日线行情
+    purpose: [浏览股票日线行情覆盖和明细]
+    local_storage:
+      database: tushare_data
+      table: tushare_daily
+      primary_key: [ts_code, trade_date]
+    fields:
+      default: [ts_code, trade_date, open, high, low, close, vol, amount]
+    coverage:
+      enabled: true
+      calendar_gap_capable: true
+      calendar_gap_check: true
+      date_field: trade_date
+      optional_group_filters: [ts_code]
